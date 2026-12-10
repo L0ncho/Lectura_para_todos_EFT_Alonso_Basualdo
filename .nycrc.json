@@ -1,0 +1,9 @@
+{
+  "temp-dir": ".nyc_output",
+  "report-dir": "coverage-e2e",
+  "reporter": ["text", "text-summary", "html"],
+  "statements": 50,
+  "branches": 50,
+  "functions": 50,
+  "lines": 50
+}

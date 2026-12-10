@@ -1,0 +1,60 @@
+import { copyFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import tailwindcss from '@tailwindcss/vite'
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+import istanbul from 'vite-plugin-istanbul'
+
+// Subcarpeta del sitio publicado en GitHub Pages (el nombre del repositorio, con sus mayúsculas)
+const BASE_PUBLICADA = '/Lectura_para_todos_EFT_Alonso_Basualdo/'
+
+// Modo del build que usan las pruebas E2E (npm run build:e2e): instrumenta el código para medir la
+// cobertura y lo deja en una carpeta propia, así el build publicado (dist) nunca lleva instrumentación
+const MODO_E2E = 'e2e'
+
+// GitHub Pages responde con 404.html al recargar una ruta interna:
+// se copia index.html para que la SPA cargue y React Router resuelva la ruta
+function copiarIndexComo404() {
+  let carpetaSalida
+
+  return {
+    name: 'copiar-index-como-404',
+    apply: 'build',
+    configResolved(config) {
+      carpetaSalida = resolve(config.root, config.build.outDir)
+    },
+    closeBundle() {
+      copyFileSync(resolve(carpetaSalida, 'index.html'), resolve(carpetaSalida, '404.html'))
+    },
+  }
+}
+
+// Instrumentación de Istanbul: agrega contadores a cada línea, función y rama del código de src/.
+// Al recorrer el sitio, Cypress lee esos contadores (window.__coverage__) y arma el reporte
+function instrumentarCobertura() {
+  return istanbul({
+    include: 'src/**',
+    exclude: ['node_modules', 'src/test/**', 'src/**/*.test.{js,jsx}'],
+    extension: ['.js', '.jsx'],
+    // Por defecto el plugin solo instrumenta el servidor de desarrollo
+    forceBuildInstrument: true,
+  })
+}
+
+// https://vite.dev/config/
+export default defineConfig(({ command, mode, isPreview }) => {
+  const esE2e = mode === MODO_E2E
+
+  return {
+    // El sitio publicado vive en la subcarpeta del repositorio; en desarrollo se usa la raíz.
+    // vite preview también corre con command "serve": sin isPreview serviría el build en la raíz,
+    // aunque la compilación apunta a la subcarpeta, y no reproduciría GitHub Pages
+    base: command === 'build' || isPreview ? BASE_PUBLICADA : '/',
+    plugins: [react(), tailwindcss(), copiarIndexComo404(), ...(esE2e ? [instrumentarCobertura()] : [])],
+    build: {
+      outDir: esE2e ? 'dist-e2e' : 'dist',
+      // Los mapas de fuente permiten que el reporte E2E apunte a los archivos originales de src/
+      sourcemap: esE2e,
+    },
+  }
+})
