@@ -3,6 +3,7 @@ import Boton from './Boton.jsx'
 import IconoLibro from './IconoLibro.jsx'
 import TituloPagina from './TituloPagina.jsx'
 import { ESLOGAN, NOMBRE_SITIO } from '../config/sitio.js'
+import { clasesContenedor } from '../styles/clases.js'
 import { ESTADOS_MOCK } from '../utils/mock.js'
 
 const EXPLICACION =
@@ -54,8 +55,8 @@ function MockNoDisponible({ estado, alRecargar = recargarPagina }) {
   return (
     <div className="flex min-h-screen flex-col">
       <TituloPagina texto="Datos simulados no disponibles" />
-      <header className="bg-primario px-4 py-4 text-sobre-primario">
-        <div className="mx-auto flex max-w-240 items-center gap-3">
+      <header className="bg-primario py-4 text-sobre-primario">
+        <div className={`${clasesContenedor} flex items-center gap-3`}>
           <IconoLibro className="size-10 shrink-0" />
           <div>
             <p className="font-titulos text-2xl font-bold">{NOMBRE_SITIO}</p>
@@ -63,7 +64,7 @@ function MockNoDisponible({ estado, alRecargar = recargarPagina }) {
           </div>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-240 flex-1 px-4 py-6">
+      <main className={`${clasesContenedor} flex-1 py-6 md:py-8`}>
         <h1>No podemos mostrar los datos del sitio</h1>
         <Aviso
           tipo="error"

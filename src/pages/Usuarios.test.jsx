@@ -2,6 +2,7 @@ import { screen, within } from '@testing-library/react'
 import { graphql, HttpResponse } from 'msw'
 import { libros, prestamos, usuarios } from '../mocks/datos.js'
 import { guardarModoSimulacion, MODOS } from '../mocks/simulacion.js'
+import { valorDelTermino } from '../test/definiciones.js'
 import { ESPERA, renderizarRuta } from '../test/renderizar.jsx'
 import { server } from '../test/servidor.js'
 import { simularSoloFecha } from '../test/temporizadores.js'
@@ -51,13 +52,10 @@ describe('Usuarios', () => {
     await esperarUsuarios()
 
     const vencidos = prestamos.filter((prestamo) => estadoDe(prestamo) === ESTADOS_PRESTAMO.vencido).length
-    expect(
-      screen.getByText(
-        `${formatearCantidad(usuarios.length, 'usuario', 'usuarios')} · ` +
-          `${formatearCantidad(prestamos.length, 'libro prestado', 'libros prestados')} · ` +
-          `${formatearCantidad(vencidos, 'vencido', 'vencidos')}`,
-      ),
-    ).toBeInTheDocument()
+    const pagina = document.body
+    expect(valorDelTermino(pagina, 'Usuarios')).toHaveTextContent(new RegExp(`^${usuarios.length}$`))
+    expect(valorDelTermino(pagina, 'Libros prestados')).toHaveTextContent(new RegExp(`^${prestamos.length}$`))
+    expect(valorDelTermino(pagina, 'Préstamos vencidos')).toHaveTextContent(new RegExp(`^${vencidos}$`))
     expect(screen.getAllByRole('heading', { level: 2 }).map((titulo) => titulo.textContent)).toEqual(
       ordenarPor(usuarios, 'nombre').map((usuario) => usuario.nombre),
     )

@@ -33,11 +33,14 @@ function ContenidoLibro({ id }) {
         salida={SALIDA}
         textoCargando="Cargando préstamos del libro…"
       >
+        {/* En pantallas grandes, los datos del libro a la izquierda y sus préstamos a la derecha */}
         {libro && (
-          <>
+          <div className="grid gap-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start lg:gap-8">
             <DatosLibro libro={libro} />
-            <TablaPrestamos prestamos={libro.prestamos} hoy={hoy} />
-          </>
+            <div>
+              <TablaPrestamos prestamos={libro.prestamos} hoy={hoy} />
+            </div>
+          </div>
         )}
       </EstadoConsulta>
     </>

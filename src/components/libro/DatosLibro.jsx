@@ -11,8 +11,8 @@ function DatosLibro({ libro }) {
   ]
 
   return (
-    <div className="mb-6 rounded-xl border border-borde bg-superficie p-5">
-      <dl className="mb-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
+    <div className="rounded-xl border border-borde bg-superficie p-5 lg:sticky lg:top-4">
+      <dl className="mb-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
         <dt className="font-semibold text-texto-suave">Autor</dt>
         <dd className="text-texto">{libro.autor}</dd>
         <dt className="font-semibold text-texto-suave">ISBN</dt>

@@ -6,11 +6,11 @@ import { useUsuarios } from '../hooks/useUsuarios.js'
 import { ahora } from '../services/reloj.js'
 import { resumenUsuarios } from '../utils/biblioteca.js'
 import { fechaIso } from '../utils/fechas.js'
-import { formatearCantidad } from '../utils/formato.js'
 
 const SALIDA = { to: '/', texto: 'Volver al inicio' }
 
-// Usuarios con sus préstamos (GraphQL): un resumen y, por cada usuario, sus libros con las fechas
+// Usuarios con sus préstamos (GraphQL): las cifras del resumen arriba y, por cada usuario, sus
+// libros con las fechas, a todo el ancho (las tablas tienen seis columnas)
 function ContenidoUsuarios() {
   const { datos: usuarios, cargando, error, reintentar } = useUsuarios()
   const hoy = fechaIso(ahora())
@@ -32,11 +32,18 @@ function ContenidoUsuarios() {
     >
       {usuarios?.length > 0 && (
         <>
-          <p className="mb-6 font-semibold text-texto">
-            {formatearCantidad(resumen.usuarios, 'usuario', 'usuarios')} ·{' '}
-            {formatearCantidad(resumen.prestamos, 'libro prestado', 'libros prestados')} ·{' '}
-            {formatearCantidad(resumen.vencidos, 'vencido', 'vencidos')}
-          </p>
+          <dl className="mb-6 grid gap-3 sm:grid-cols-3">
+            {[
+              { termino: 'Usuarios', valor: resumen.usuarios },
+              { termino: 'Libros prestados', valor: resumen.prestamos },
+              { termino: 'Préstamos vencidos', valor: resumen.vencidos },
+            ].map(({ termino, valor }) => (
+              <div key={termino} className="rounded-xl border border-borde bg-superficie px-5 py-4">
+                <dt className="text-sm text-texto-suave">{termino}</dt>
+                <dd className="font-titulos text-3xl font-bold text-texto">{valor}</dd>
+              </div>
+            ))}
+          </dl>
           <ul className="grid gap-4">
             {usuarios.map((usuario) => (
               <li key={usuario.id}>

@@ -26,6 +26,10 @@ export function clasesBoton(variante = 'primario', tamano = 'normal') {
 // Enlace (Link) con el aspecto del botón primario
 export const clasesEnlaceBoton = clasesBoton('primario')
 
+// Contenedor de ancho máximo común al encabezado, al contenido y al pie: aprovecha pantallas
+// anchas (hasta 80rem) sin que las tablas y las tarjetas se estiren de borde a borde
+export const clasesContenedor = 'mx-auto w-full max-w-7xl px-4 md:px-6'
+
 // Tablas de préstamos: la tabla se desplaza hacia el lado en pantallas angostas en lugar de
 // desbordar la página
 export const clasesContenedorTabla = 'overflow-x-auto rounded-xl border border-borde bg-superficie'

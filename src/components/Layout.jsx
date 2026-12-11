@@ -7,6 +7,7 @@ import SelectorSimulacion from './SelectorSimulacion.jsx'
 import VolverArriba from './VolverArriba.jsx'
 import { ESLOGAN, NOMBRE_SITIO } from '../config/sitio.js'
 import { ahora } from '../services/reloj.js'
+import { clasesContenedor } from '../styles/clases.js'
 
 const enlaces = [
   { ruta: '/', texto: 'Inicio' },
@@ -23,8 +24,8 @@ function Layout() {
   return (
     <div className="flex min-h-screen flex-col">
       <VolverArriba />
-      <header className="bg-primario px-4 py-4 text-sobre-primario">
-        <div className="mx-auto flex max-w-240 flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      <header className="bg-primario py-4 text-sobre-primario">
+        <div className={`${clasesContenedor} flex flex-col gap-3 md:flex-row md:items-center md:justify-between`}>
           <div className="flex items-center gap-3">
             <IconoLibro className="size-10 shrink-0" />
             <div>
@@ -57,15 +58,19 @@ function Layout() {
           </div>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-240 flex-1 px-4 py-6">
+      <main className={`${clasesContenedor} flex-1 py-6 md:py-8`}>
         {/* Solo el contenido espera la carga de la página; encabezado y pie siguen visibles */}
         <Suspense fallback={<Cargando texto="Cargando página…" />}>
           <Outlet />
         </Suspense>
       </main>
-      <footer className="flex flex-col items-center gap-3 border-t border-borde bg-superficie px-4 py-4 text-center text-sm text-texto-suave">
-        <p>© {anioActual} {NOMBRE_SITIO} · Datos simulados</p>
-        <SelectorSimulacion />
+      <footer className="border-t border-borde bg-superficie py-4 text-sm text-texto-suave">
+        <div
+          className={`${clasesContenedor} flex flex-col items-center gap-3 text-center md:flex-row md:justify-between md:text-left`}
+        >
+          <p>© {anioActual} {NOMBRE_SITIO} · Datos simulados</p>
+          <SelectorSimulacion />
+        </div>
       </footer>
     </div>
   )

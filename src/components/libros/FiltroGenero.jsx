@@ -12,9 +12,10 @@ function FiltroGenero({ generos, generoId, onCambiar }) {
   const nombreGrupo = useId()
 
   return (
-    <fieldset className="mb-6">
+    <fieldset className="mb-2">
       <legend className="mb-2 text-sm font-semibold text-texto">Género literario</legend>
-      <div className="flex flex-wrap gap-2">
+      {/* En fila en pantallas angostas; en columna junto a los libros en pantallas grandes */}
+      <div className="flex flex-wrap gap-2 lg:flex-col">
         {generos.map((genero) => (
           <label key={genero.id} className={clasesOpcion}>
             <input

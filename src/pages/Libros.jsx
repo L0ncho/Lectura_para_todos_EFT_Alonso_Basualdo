@@ -26,6 +26,8 @@ function Libros() {
     setParametros({ [PARAMETRO_GENERO]: nuevoGenero }, { replace: true })
   }
 
+  // En pantallas grandes, los géneros a la izquierda (quedan a la vista al bajar) y los libros a la
+  // derecha; en pantallas angostas, uno debajo del otro
   return (
     <section>
       <TituloPagina texto="Libros por género" />
@@ -35,55 +37,61 @@ function Libros() {
         y quiénes los tienen. Se muestran hasta {LIMITE_LIBROS_POR_GENERO} libros por género.
       </p>
 
-      <EstadoConsulta
-        cargando={generos.cargando}
-        error={generos.error}
-        reintentar={generos.reintentar}
-        salida={SALIDA_GENEROS}
-        textoCargando="Cargando géneros…"
-        vacio={
-          generos.datos?.length === 0 && {
-            titulo: 'Sin géneros disponibles',
-            texto: 'Por ahora la biblioteca no tiene géneros para mostrar.',
-          }
-        }
-      >
-        {generos.datos?.length > 0 && (
-          <FiltroGenero generos={generos.datos} generoId={generoId} onCambiar={cambiarGenero} />
-        )}
-      </EstadoConsulta>
-
-      {generoId !== null && (
-        <EstadoConsulta
-          cargando={libros.cargando}
-          error={libros.error}
-          reintentar={libros.reintentar}
-          salida={SALIDA_LIBROS}
-          textoCargando="Cargando libros…"
-          vacio={
-            libros.datos?.libros.length === 0 && {
-              titulo: 'Sin libros en este género',
-              texto: 'Por ahora no hay libros de este género en la biblioteca.',
+      <div className="grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start lg:gap-8">
+        <div className="lg:sticky lg:top-4">
+          <EstadoConsulta
+            cargando={generos.cargando}
+            error={generos.error}
+            reintentar={generos.reintentar}
+            salida={SALIDA_GENEROS}
+            textoCargando="Cargando géneros…"
+            vacio={
+              generos.datos?.length === 0 && {
+                titulo: 'Sin géneros disponibles',
+                texto: 'Por ahora la biblioteca no tiene géneros para mostrar.',
+              }
             }
-          }
-        >
-          {libros.datos && <h2>{libros.datos.genero.nombre}</h2>}
-          {/* Región siempre montada: al cambiar de género solo cambia su texto, y así los lectores
-              de pantalla anuncian la nueva cantidad */}
-          <p aria-live="polite" className="mb-4 text-sm text-texto-suave">
-            {libros.datos && textoCantidadLibros(libros.datos.libros.length, libros.datos.total)}
-          </p>
-          {libros.datos?.libros.length > 0 && (
-            <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-              {libros.datos.libros.map((libro) => (
-                <li key={libro.id}>
-                  <TarjetaLibro libro={libro} />
-                </li>
-              ))}
-            </ul>
+          >
+            {generos.datos?.length > 0 && (
+              <FiltroGenero generos={generos.datos} generoId={generoId} onCambiar={cambiarGenero} />
+            )}
+          </EstadoConsulta>
+        </div>
+
+        <div>
+          {generoId !== null && (
+            <EstadoConsulta
+              cargando={libros.cargando}
+              error={libros.error}
+              reintentar={libros.reintentar}
+              salida={SALIDA_LIBROS}
+              textoCargando="Cargando libros…"
+              vacio={
+                libros.datos?.libros.length === 0 && {
+                  titulo: 'Sin libros en este género',
+                  texto: 'Por ahora no hay libros de este género en la biblioteca.',
+                }
+              }
+            >
+              {libros.datos && <h2>{libros.datos.genero.nombre}</h2>}
+              {/* Región siempre montada: al cambiar de género solo cambia su texto, y así los
+                  lectores de pantalla anuncian la nueva cantidad */}
+              <p aria-live="polite" className="mb-4 text-sm text-texto-suave">
+                {libros.datos && textoCantidadLibros(libros.datos.libros.length, libros.datos.total)}
+              </p>
+              {libros.datos?.libros.length > 0 && (
+                <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                  {libros.datos.libros.map((libro) => (
+                    <li key={libro.id}>
+                      <TarjetaLibro libro={libro} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </EstadoConsulta>
           )}
-        </EstadoConsulta>
-      )}
+        </div>
+      </div>
     </section>
   )
 }
