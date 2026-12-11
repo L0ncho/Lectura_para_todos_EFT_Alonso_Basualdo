@@ -31,8 +31,8 @@ Un recorrido por el sitio para ver sus funciones en unos minutos. Conviene abrir
 | React y Tailwind CSS | React 19 con React Router y Tailwind CSS 4, tema claro y oscuro, diseño adaptable | [`index.css`](src/index.css), [`Layout.jsx`](src/components/Layout.jsx) |
 | Backend simulado por REST y GraphQL | MSW con manejadores REST y un esquema GraphQL real; Apollo Client para GraphQL y un cliente HTTP propio para REST | [API simulada](docs/api-simulada.md) · [REST frente a GraphQL](docs/rest-vs-graphql.md) |
 | Jest, React Testing Library y MSW | 356 pruebas en 42 archivos, con los manejadores reales de la API | [Pruebas](docs/pruebas.md) |
-| Cobertura unitaria mayor a 70 % | 99,27 % statements · 97,27 % branches · 99,08 % functions · 99,59 % lines | [Pruebas](docs/pruebas.md#cobertura-unitaria) |
-| Cobertura E2E mayor a 50 % | 22 pruebas de Cypress en 7 archivos: 88,78 % statements · 74,81 % branches · 93,21 % functions · 91,07 % lines | [Pruebas](docs/pruebas.md#cobertura-e2e) |
+| Cobertura unitaria mayor a 70 % | 99,27 % statements · 97,28 % branches · 99,08 % functions · 99,59 % lines | [Pruebas](docs/pruebas.md#cobertura-unitaria) |
+| Cobertura E2E mayor a 50 % | 22 pruebas de Cypress en 7 archivos: 88,78 % statements · 75 % branches · 93,21 % functions · 91,07 % lines | [Pruebas](docs/pruebas.md#cobertura-e2e) |
 | Sin login | Solo listados y detalles | [Alcance](#alcance) |
 
 ## Alcance

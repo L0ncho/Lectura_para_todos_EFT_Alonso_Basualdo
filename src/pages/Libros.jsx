@@ -38,7 +38,8 @@ function Libros() {
       </p>
 
       <div className="grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start lg:gap-8">
-        <div className="lg:sticky lg:top-4">
+        {/* Si no llegan los géneros, su aviso de error ocupa todo el ancho y no la columna angosta */}
+        <div className={generos.error ? 'lg:col-span-2' : 'lg:sticky lg:top-4'}>
           <EstadoConsulta
             cargando={generos.cargando}
             error={generos.error}
