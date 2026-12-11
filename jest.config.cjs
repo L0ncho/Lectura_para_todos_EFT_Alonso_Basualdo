@@ -31,7 +31,7 @@ module.exports = {
 
   collectCoverageFrom: [
     'src/**/*.{js,jsx}',
-    // Arranque del navegador: monta la aplicación e inicia el Service Worker
+    // Punto de entrada del navegador: solo llama a arrancar() (src/arranque.js, que sí tiene pruebas)
     '!src/main.jsx',
     '!src/mocks/browser.js',
     // Jest nunca carga este archivo: moduleNameMapper lo reemplaza por src/test/entorno.js
