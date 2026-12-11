@@ -150,8 +150,10 @@ describe('Libro', () => {
 
     await usuario.click(screen.getByRole('button', { name: 'Volver' }))
 
-    expect(screen.getByRole('status', { name: 'Ubicación actual' })).toHaveTextContent(`/libros?genero=${genero.id}`)
+    // El enrutador cambia de página en una transición: la URL se actualiza cuando la página de
+    // libros (de carga diferida) ya está lista, así que primero se espera la página
     await screen.findByRole('heading', { level: 2, name: genero.nombre }, ESPERA)
+    expect(screen.getByRole('status', { name: 'Ubicación actual' })).toHaveTextContent(`/libros?genero=${genero.id}`)
   })
 
   it('"Volver" sin historial dentro del sitio lleva a los libros', async () => {
@@ -160,7 +162,7 @@ describe('Libro', () => {
 
     await usuario.click(screen.getByRole('button', { name: 'Volver' }))
 
-    expect(screen.getByRole('status', { name: 'Ubicación actual' })).toHaveTextContent(/^\/libros$/)
     await screen.findByRole('heading', { level: 2, name: generos[0].nombre }, ESPERA)
+    expect(screen.getByRole('status', { name: 'Ubicación actual' })).toHaveTextContent(/^\/libros$/)
   })
 })
