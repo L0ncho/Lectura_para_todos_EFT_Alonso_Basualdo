@@ -39,8 +39,8 @@ function ContenidoLibro({ id }) {
           <div className="grid gap-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start lg:gap-8">
             <DatosLibro libro={libro} />
             <div>
-              <section aria-labelledby="sobre-el-libro" className="mb-8">
-                <h2 id="sobre-el-libro">Sobre el libro</h2>
+              <section aria-labelledby="sinopsis" className="mb-8">
+                <h2 id="sinopsis">Sinopsis</h2>
                 <p className="max-w-[70ch] text-texto">{libro.sinopsis}</p>
               </section>
               <TablaPrestamos prestamos={libro.prestamos} hoy={hoy} />

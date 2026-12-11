@@ -46,11 +46,11 @@ beforeEach(() => {
 afterEach(() => jest.useRealTimers())
 
 describe('Libro', () => {
-  it('muestra la sinopsis en la sección «Sobre el libro» y el año de publicación', async () => {
+  it('muestra la sinopsis en su sección y el año de publicación', async () => {
     renderizarRuta(`/libros/${LIBRO_MIXTO.id}`)
     await esperarLibro(LIBRO_MIXTO)
 
-    const seccion = screen.getByRole('region', { name: 'Sobre el libro' })
+    const seccion = screen.getByRole('region', { name: 'Sinopsis' })
     expect(seccion).toHaveTextContent(LIBRO_MIXTO.sinopsis)
     expect(valorDelTermino(document.body, 'Año de publicación')).toHaveTextContent(String(LIBRO_MIXTO.anioPublicacion))
   })
