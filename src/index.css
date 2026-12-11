@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
-/* Variante dark: sigue a data-tema="oscuro" en <html> (BotonTema e index.html) y no al
-   sistema operativo. Solo para casos excepcionales: el tema se resuelve con variables */
+/* Variante dark: sigue a data-tema="oscuro" en <html> (lo aplican BotonTema y el script que
+   vite.config.js inserta en index.html desde utils/tema.js) y no al sistema operativo. Solo para casos excepcionales: el tema se resuelve con variables */
 @custom-variant dark (&:where([data-tema="oscuro"], [data-tema="oscuro"] *));
 
 /* Variables globales: azul tinta y ámbar. Tema claro con azul tinta como primario y ámbar oscuro

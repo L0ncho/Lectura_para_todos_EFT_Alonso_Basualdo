@@ -2,7 +2,7 @@ import { setupWorker } from 'msw/browser'
 import { esPeticionDeLaApi, handlers } from './handlers.js'
 import { BASE_URL, ES_DESARROLLO } from '../config/entorno.js'
 
-export const worker = setupWorker(...handlers)
+const worker = setupWorker(...handlers)
 
 // El mock queda activo también en producción (GitHub Pages). El worker y su alcance usan la base
 // del sitio. Una petición a la API sin manejador muestra una advertencia en la consola y sigue a

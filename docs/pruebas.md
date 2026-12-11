@@ -7,9 +7,9 @@ Cifras de las ejecuciones del 11-12-2026.
 | Capa | Herramientas | Cantidad | Resultado |
 | --- | --- | --- | --- |
 | Unitarias e integradas | Jest, React Testing Library, MSW | 356 pruebas en 42 archivos | Todas aprobadas |
-| Cobertura unitaria | Jest | 99,28 % statements · 97,28 % branches · 99,09 % functions · 99,59 % lines | Sobre el umbral (90 %, y 80 % en branches) |
+| Cobertura unitaria | Jest | 99,27 % statements · 97,27 % branches · 99,08 % functions · 99,59 % lines | Sobre el umbral (90 %, y 80 % en branches) |
 | End-to-end | Cypress sobre el build | 22 pruebas en 7 archivos | Todas aprobadas |
-| Cobertura E2E | vite-plugin-istanbul y nyc | 87,63 % statements · 74,54 % branches · 92,79 % functions · 89,93 % lines | Sobre el mínimo (50 %) |
+| Cobertura E2E | vite-plugin-istanbul y nyc | 88,78 % statements · 74,81 % branches · 93,21 % functions · 91,07 % lines | Sobre el mínimo (50 %) |
 | Linting | ESLint | Todo el proyecto | Sin errores ni advertencias |
 | Integración continua | GitHub Actions | Lint, Jest y Cypress en cada push | Ver la insignia del README |
 
@@ -83,10 +83,10 @@ Cantidad de pruebas por archivo (las pruebas con `it.each` cuentan cada caso).
 
 | Métrica | Cobertura |
 | --- | --- |
-| Statements | 99,28 % (554/558) |
-| Branches | 97,28 % (323/332) |
-| Functions | 99,09 % (218/220) |
-| Lines | 99,59 % (494/496) |
+| Statements | 99,27 % (548/552) |
+| Branches | 97,27 % (321/330) |
+| Functions | 99,08 % (217/219) |
+| Lines | 99,59 % (489/491) |
 
 Se excluyen solo [`main.jsx`](../src/main.jsx) (llama a `arrancar()`, que sí tiene pruebas), [`mocks/browser.js`](../src/mocks/browser.js) (registra el Service Worker, que no existe en jsdom), [`config/entorno.js`](../src/config/entorno.js) (Jest lo reemplaza por su versión de pruebas) y los archivos e infraestructura de pruebas (`src/test/`). Sin comentarios `istanbul ignore`.
 
@@ -123,10 +123,10 @@ Se mide sobre el código que ejecuta Cypress, con un reporte propio, separado de
 
 | Métrica | Cobertura |
 | --- | --- |
-| Statements | 87,63 % (482/550) |
-| Branches | 74,54 % (205/275) |
-| Functions | 92,79 % (206/222) |
-| Lines | 89,93 % (438/487) |
+| Statements | 88,78 % (483/544) |
+| Branches | 74,81 % (205/274) |
+| Functions | 93,21 % (206/221) |
+| Lines | 91,07 % (439/482) |
 
 ### Cómo ejecutarlas
 

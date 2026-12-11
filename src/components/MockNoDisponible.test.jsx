@@ -62,7 +62,7 @@ describe('MockNoDisponible', () => {
   it('cambia el título de la pestaña y muestra el nombre del sitio', () => {
     render(<MockNoDisponible estado={ESTADOS_MOCK.errorCarga} />)
 
-    expect(document.title).toBe(`Datos simulados no disponibles | ${NOMBRE_SITIO}`)
+    expect(document.title).toBe(`Datos simulados no disponibles · ${NOMBRE_SITIO}`)
     expect(screen.getByRole('banner')).toHaveTextContent(NOMBRE_SITIO)
   })
 

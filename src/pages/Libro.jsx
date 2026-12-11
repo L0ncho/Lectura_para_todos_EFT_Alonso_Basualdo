@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { useParams } from 'react-router'
 import Boton from '../components/Boton.jsx'
 import EstadoConsulta from '../components/EstadoConsulta.jsx'
@@ -17,6 +18,7 @@ const SALIDA = { to: '/libros', texto: 'Ver los libros por género' }
 // encontrado" (lo resuelve useDetalleLibro)
 function ContenidoLibro({ id }) {
   const { datos: libro, cargando, error, reintentar } = useDetalleLibro(id)
+  const idSinopsis = useId()
   const hoy = fechaIso(ahora())
 
   const noEncontrado = error?.tipo === TIPOS_ERROR.noEncontrado
@@ -39,8 +41,8 @@ function ContenidoLibro({ id }) {
           <div className="grid gap-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start lg:gap-8">
             <DatosLibro libro={libro} />
             <div>
-              <section aria-labelledby="sinopsis" className="mb-8">
-                <h2 id="sinopsis">Sinopsis</h2>
+              <section aria-labelledby={idSinopsis} className="mb-8">
+                <h2 id={idSinopsis}>Sinopsis</h2>
                 <p className="max-w-[70ch] text-texto">{libro.sinopsis}</p>
               </section>
               <TablaPrestamos prestamos={libro.prestamos} hoy={hoy} />

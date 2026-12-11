@@ -14,7 +14,7 @@ describe('NoEncontrado', () => {
 
     expect(await esperarPagina()).toBeInTheDocument()
     expect(screen.getByText('La dirección que buscas no existe o fue movida.')).toBeInTheDocument()
-    expect(document.title).toBe(`Página no encontrada | ${NOMBRE_SITIO}`)
+    expect(document.title).toBe(`Página no encontrada · ${NOMBRE_SITIO}`)
   })
 
   it('el enlace "Ir al inicio" lleva a la portada', async () => {

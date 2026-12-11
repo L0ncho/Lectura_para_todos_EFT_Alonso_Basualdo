@@ -30,7 +30,7 @@ describe('Rutas y navegación', () => {
     cy.findByRole('navigation', { name: 'Navegación principal' })
       .findByRole('link', { name: 'Libros' })
       .should('have.attr', 'aria-current', 'page')
-    cy.title().should('eq', `Libros por género | ${NOMBRE_SITIO}`)
+    cy.title().should('eq', `Libros por género · ${NOMBRE_SITIO}`)
 
     irDesdeElMenu('Usuarios')
     cy.findByRole('heading', { level: 1, name: 'Usuarios y préstamos' }).should('be.visible')
@@ -49,7 +49,7 @@ describe('Rutas y navegación', () => {
 
     cy.findByRole('heading', { level: 1, name: PRIMER_LIBRO.titulo }).should('be.visible')
     cy.location('pathname').should('eq', `${BASE}libros/${PRIMER_LIBRO.id}`)
-    cy.title().should('eq', `${PRIMER_LIBRO.titulo} | ${NOMBRE_SITIO}`)
+    cy.title().should('eq', `${PRIMER_LIBRO.titulo} · ${NOMBRE_SITIO}`)
 
     cy.findByRole('button', { name: 'Volver' }).click()
 
