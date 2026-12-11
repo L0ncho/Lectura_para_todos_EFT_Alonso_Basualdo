@@ -1,0 +1,1 @@
+import{C as e,S as t}from"./index-ryiMnE26.js";function n(n){let r=e(),i=t();return function(){i.key==="default"?r(n):r(-1)}}export{n as t};

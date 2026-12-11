@@ -1,0 +1,1 @@
+import{r as e}from"./consulta-BtCuKiPx.js";import{r as t,t as n}from"./prestamos-CViU3zVu.js";function r(t,n){return t<n?`Mostrando ${t} de ${e(n,`libro`,`libros`)}`:e(n,`libro`,`libros`)}function i(e,r){let i=e.flatMap(e=>e.prestamos),a=i.filter(e=>t(e.fechaDevolucion,r)===n.vencido);return{usuarios:e.length,prestamos:i.length,vencidos:a.length}}export{r as n,i as t};

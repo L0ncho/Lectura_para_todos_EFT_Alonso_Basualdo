@@ -1,1 +1,0 @@
-import{f as e,v as t}from"./index-BXx3rl_c.js";var n=e();function r(){return(0,n.jsx)(`p`,{className:`${t} border-acento text-acento`,children:`Sin copias disponibles`})}export{r as t};

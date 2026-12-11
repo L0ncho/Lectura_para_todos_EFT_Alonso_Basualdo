@@ -1,0 +1,1 @@
+import{f as e,v as t}from"./index-ryiMnE26.js";var n=e();function r(){return(0,n.jsx)(`p`,{className:`${t} border-acento text-acento`,children:`Sin copias disponibles`})}export{r as t};
