@@ -7,7 +7,7 @@ import { MENSAJES } from '../config/mensajes.js'
 
 // Demoras en milisegundos. En el navegador imitan una red real; las pruebas de Jest las reducen con
 // configurarDemoras (src/test/configuracion.js) para que la suite sea rápida
-const DEMORAS_NAVEGADOR = { minima: 400, maxima: 900, lenta: 4000 }
+export const DEMORAS_NAVEGADOR = { minima: 400, maxima: 900, lenta: 4000 }
 let demoras = { ...DEMORAS_NAVEGADOR }
 
 export function configurarDemoras(cambios) {

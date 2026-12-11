@@ -25,8 +25,8 @@ module.exports = {
     '\\.css$': '<rootDir>/src/test/estilos.js',
   },
 
-  // No se simulan queueMicrotask ni process.nextTick: clienteHttp difiere el
-  // abort con queueMicrotask (doble efecto de StrictMode) y MSW e undici usan nextTick
+  // No se simulan queueMicrotask ni process.nextTick: MSW, undici y Apollo los usan para
+  // entregar las respuestas, que deben llegar aunque una prueba use temporizadores falsos
   fakeTimers: { doNotFake: ['nextTick', 'queueMicrotask'] },
 
   collectCoverageFrom: [
