@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { Link } from 'react-router'
 import SinCopias from './SinCopias.jsx'
 import { clasesBoton } from '../../styles/clases.js'
@@ -6,10 +7,16 @@ import { formatearIsbn } from '../../utils/isbn.js'
 // Tarjeta de un libro del listado por género: título, autor, ISBN, copias prestadas y
 // disponibles, quiénes lo tienen en préstamo y el enlace al detalle de sus préstamos
 function TarjetaLibro({ libro }) {
+  const idTitulo = useId()
+
+  // El título da nombre a la tarjeta: los lectores de pantalla la anuncian por el libro
   return (
-    <article className="flex h-full flex-col gap-3 rounded-xl border border-borde bg-superficie p-5">
+    <article
+      aria-labelledby={idTitulo}
+      className="flex h-full flex-col gap-3 rounded-xl border border-borde bg-superficie p-5"
+    >
       <header>
-        <h3>{libro.titulo}</h3>
+        <h3 id={idTitulo}>{libro.titulo}</h3>
         <p className="text-texto-suave">{libro.autor}</p>
       </header>
       <p className="text-sm text-texto-suave">

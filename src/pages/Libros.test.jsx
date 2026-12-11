@@ -75,12 +75,14 @@ describe('Libros', () => {
 
   it('cada tarjeta muestra autor, ISBN, copias y quiénes tienen el libro', async () => {
     renderizarRuta(`/libros?genero=${GENERO_GRANDE.id}`)
-    const tarjetas = await esperarLibros(GENERO_GRANDE)
+    await esperarLibros(GENERO_GRANDE)
 
     const mostrados = librosDelGenero(GENERO_GRANDE.id).slice(0, LIMITE_LIBROS_POR_GENERO)
-    mostrados.forEach((libro, indice) => {
-      const tarjeta = within(tarjetas[indice])
-      const valor = (termino) => valorDelTermino(tarjetas[indice], termino)
+    for (const libro of mostrados) {
+      // Cada tarjeta lleva el título del libro como nombre accesible
+      const articulo = screen.getByRole('article', { name: libro.titulo })
+      const tarjeta = within(articulo)
+      const valor = (termino) => valorDelTermino(articulo, termino)
       const copias = copiasDelLibro(libro, prestamos)
       expect(tarjeta.getByText(libro.autor)).toBeInTheDocument()
       expect(tarjeta.getByText(formatearIsbn(libro.isbn))).toBeInTheDocument()
@@ -94,7 +96,7 @@ describe('Libros', () => {
       for (const nombre of nombres) expect(tarjeta.getByText(nombre)).toBeInTheDocument()
       if (nombres.length === 0) expect(tarjeta.getByText('Nadie lo tiene prestado ahora.')).toBeInTheDocument()
       if (copias.copiasDisponibles === 0) expect(tarjeta.getByText('Sin copias disponibles')).toBeInTheDocument()
-    })
+    }
   })
 
   it('al elegir otro género lo deja en la URL y muestra sus libros', async () => {

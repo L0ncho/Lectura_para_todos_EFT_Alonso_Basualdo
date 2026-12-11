@@ -32,11 +32,9 @@ async function esperarUsuarios() {
   await screen.findByRole('heading', { level: 2, name: USUARIO_CON_PRESTAMOS.nombre }, ESPERA)
 }
 
-// Tarjeta (article) del usuario, la que tiene su nombre como título
+// Tarjeta del usuario: el article lleva su nombre como nombre accesible
 function tarjetaDe(usuario) {
-  return screen
-    .getAllByRole('article')
-    .find((tarjeta) => within(tarjeta).queryByRole('heading', { level: 2, name: usuario.nombre }))
+  return screen.getByRole('article', { name: usuario.nombre })
 }
 
 beforeEach(() => {

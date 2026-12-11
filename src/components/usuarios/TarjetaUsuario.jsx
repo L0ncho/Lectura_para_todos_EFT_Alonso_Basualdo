@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { Link } from 'react-router'
 import EstadoPrestamo from '../prestamos/EstadoPrestamo.jsx'
 import {
@@ -13,11 +14,15 @@ import { formatearIsbn } from '../../utils/isbn.js'
 // fechas y estado. hoy: fecha AAAA-MM-DD con que se calcula el estado
 function TarjetaUsuario({ usuario, hoy }) {
   const { prestamos } = usuario
+  const idNombre = useId()
 
+  // El nombre da nombre a la tarjeta: los lectores de pantalla la anuncian por el usuario
   return (
-    <article className="rounded-xl border border-borde bg-superficie p-5">
+    <article aria-labelledby={idNombre} className="rounded-xl border border-borde bg-superficie p-5">
       <header className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="mb-0">{usuario.nombre}</h2>
+        <h2 id={idNombre} className="mb-0">
+          {usuario.nombre}
+        </h2>
         <p className="text-sm text-texto-suave">
           {prestamos.length > 0
             ? `${formatearCantidad(prestamos.length, 'libro', 'libros')} en préstamo`
