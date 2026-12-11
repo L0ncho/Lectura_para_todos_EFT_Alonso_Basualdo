@@ -33,11 +33,16 @@ function ContenidoLibro({ id }) {
         salida={SALIDA}
         textoCargando="Cargando préstamos del libro…"
       >
-        {/* En pantallas grandes, los datos del libro a la izquierda y sus préstamos a la derecha */}
+        {/* En pantallas grandes, la ficha del libro a la izquierda y, a la derecha, su sinopsis y
+            sus préstamos */}
         {libro && (
           <div className="grid gap-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start lg:gap-8">
             <DatosLibro libro={libro} />
             <div>
+              <section aria-labelledby="sobre-el-libro" className="mb-8">
+                <h2 id="sobre-el-libro">Sobre el libro</h2>
+                <p className="max-w-[70ch] text-texto">{libro.sinopsis}</p>
+              </section>
               <TablaPrestamos prestamos={libro.prestamos} hoy={hoy} />
             </div>
           </div>

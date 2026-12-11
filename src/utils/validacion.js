@@ -14,9 +14,12 @@ function esTexto(valor) {
   return typeof valor === 'string' && valor.trim() !== ''
 }
 
-function esIdValido(valor) {
+function esEnteroPositivo(valor) {
   return Number.isInteger(valor) && valor > 0
 }
+
+// Los ids de la API son enteros positivos
+const esIdValido = esEnteroPositivo
 
 function esEnteroNoNegativo(valor) {
   return Number.isInteger(valor) && valor >= 0
@@ -106,12 +109,14 @@ export function validarLibrosDelGenero(datos) {
   )
 }
 
-// Consulta GraphQL DetalleLibro (data.libro): el libro con sus copias y sus préstamos actuales,
-// cada uno con el usuario que lo tiene
+// Consulta GraphQL DetalleLibro (data.libro): el libro con su año de publicación, su sinopsis,
+// sus copias y sus préstamos actuales, cada uno con el usuario que lo tiene
 export function validarDetalleLibro(libro) {
   return (
     cumpleEsquema(libro, {
       ...ESQUEMA_LIBRO,
+      anioPublicacion: esEnteroPositivo,
+      sinopsis: esTexto,
       ...ESQUEMA_COPIAS,
       genero: (valor) => cumpleEsquema(valor, ESQUEMA_GENERO),
       prestamos: (valor) =>

@@ -4,7 +4,8 @@ import { convertirEntero } from '../utils/ids.js'
 // Consultas GraphQL de la aplicación. Se piden solo los campos que usa cada página. Cada operación
 // tiene su validador en services/clienteApollo.js, que rechaza las que no lo tienen
 
-// Un libro con sus copias y los préstamos actuales, con el usuario y las fechas de cada uno
+// Un libro con su año de publicación, su sinopsis, sus copias y los préstamos actuales, con el
+// usuario y las fechas de cada uno. La sinopsis solo se pide aquí: el listado no la necesita
 export const DETALLE_LIBRO = gql`
   query DetalleLibro($id: ID!) {
     libro(id: $id) {
@@ -12,6 +13,8 @@ export const DETALLE_LIBRO = gql`
       titulo
       autor
       isbn
+      anioPublicacion
+      sinopsis
       genero {
         id
         nombre

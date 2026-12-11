@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import SinCopias from '../libros/SinCopias.jsx'
 import { formatearIsbn } from '../../utils/isbn.js'
 
-// Datos del libro y sus copias, en la cabecera del detalle
+// Ficha del libro (autor, año de publicación, ISBN y género) y sus copias
 function DatosLibro({ libro }) {
   const copias = [
     { termino: 'Copias en total', valor: libro.copiasTotales },
@@ -15,6 +15,8 @@ function DatosLibro({ libro }) {
       <dl className="mb-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
         <dt className="font-semibold text-texto-suave">Autor</dt>
         <dd className="text-texto">{libro.autor}</dd>
+        <dt className="font-semibold text-texto-suave">Año de publicación</dt>
+        <dd className="text-texto">{libro.anioPublicacion}</dd>
         <dt className="font-semibold text-texto-suave">ISBN</dt>
         <dd className="font-mono text-texto">{formatearIsbn(libro.isbn)}</dd>
         <dt className="font-semibold text-texto-suave">Género</dt>

@@ -28,6 +28,19 @@ describe('datos de la biblioteca', () => {
     }
   })
 
+  it('cada libro tiene un año de publicación y una sinopsis de pocas oraciones', () => {
+    // El catálogo se armó en 2026: ningún libro puede ser posterior
+    const ANIO_CATALOGO = 2026
+
+    for (const libro of libros) {
+      expect(Number.isInteger(libro.anioPublicacion)).toBe(true)
+      expect(libro.anioPublicacion).toBeGreaterThan(1000)
+      expect(libro.anioPublicacion).toBeLessThanOrEqual(ANIO_CATALOGO)
+      expect(libro.sinopsis.trim().length).toBeGreaterThan(80)
+      expect(libro.sinopsis.length).toBeLessThan(400)
+    }
+  })
+
   it('todos los ISBN son ISBN-13 válidos y no se repiten', () => {
     const isbns = libros.map((libro) => libro.isbn)
 

@@ -22,6 +22,10 @@ export const ESQUEMA = `
     autor: String!
     "ISBN-13, solo dígitos"
     isbn: String!
+    "Año de la primera edición como libro en su idioma original"
+    anioPublicacion: Int!
+    "Resumen breve del contenido"
+    sinopsis: String!
     genero: Genero!
     copiasTotales: Int!
     copiasPrestadas: Int!

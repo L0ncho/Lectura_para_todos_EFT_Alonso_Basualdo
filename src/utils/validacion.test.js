@@ -105,6 +105,8 @@ describe('validarDetalleLibro', () => {
   it.each([
     ['null (libro inexistente)', () => null],
     ['sin autor', (libro) => conCambio(libro, (copia) => delete copia.autor)],
+    ['sin sinopsis', (libro) => conCambio(libro, (copia) => (copia.sinopsis = ''))],
+    ['un año de publicación en texto', (libro) => conCambio(libro, (copia) => (copia.anioPublicacion = '1937'))],
     ['un género sin id', (libro) => conCambio(libro, (copia) => delete copia.genero.id)],
     ['un préstamo de menos', (libro) => conCambio(libro, (copia) => copia.prestamos.pop())],
     ['una fecha con otro formato', (libro) =>

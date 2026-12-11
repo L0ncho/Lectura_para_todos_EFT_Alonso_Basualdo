@@ -46,6 +46,8 @@ const CONSULTA_LIBRO = `
       titulo
       autor
       isbn
+      anioPublicacion
+      sinopsis
       genero { id nombre }
       copiasTotales
       copiasPrestadas
@@ -219,7 +221,7 @@ describe('GraphQL: consulta DetalleLibro', () => {
       : mayor,
   )
 
-  it('trae el libro con su género, sus copias y sus préstamos con usuario y fechas', async () => {
+  it('trae el libro con su año, su sinopsis, su género, sus copias y sus préstamos con usuario y fechas', async () => {
     const respuesta = await consultarGraphql(CONSULTA_LIBRO, { id: String(libro.id) })
 
     expect(respuesta.status).toBe(200)
@@ -230,6 +232,8 @@ describe('GraphQL: consulta DetalleLibro', () => {
           titulo: libro.titulo,
           autor: libro.autor,
           isbn: libro.isbn,
+          anioPublicacion: libro.anioPublicacion,
+          sinopsis: libro.sinopsis,
           genero: generos.find((genero) => genero.id === libro.generoId),
           ...copiasDelLibro(libro, prestamos),
           prestamos: prestamosDelLibro(prestamos, libro.id).map((prestamo) => ({

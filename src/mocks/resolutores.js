@@ -22,6 +22,8 @@ function resolverLibro(libro, hoy) {
     titulo: libro.titulo,
     autor: libro.autor,
     isbn: libro.isbn,
+    anioPublicacion: libro.anioPublicacion,
+    sinopsis: libro.sinopsis,
     ...copiasDelLibro(libro, prestamos),
     genero: () => generos.find((genero) => genero.id === libro.generoId),
     prestamos: () => prestamosDelLibro(prestamos, libro.id).map((prestamo) => resolverPrestamo(prestamo, hoy)),
