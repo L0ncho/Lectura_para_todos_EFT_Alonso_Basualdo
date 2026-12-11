@@ -55,6 +55,25 @@ export default defineConfig(({ command, mode, isPreview }) => {
       outDir: esE2e ? 'dist-e2e' : 'dist',
       // Los mapas de fuente permiten que el reporte E2E apunte a los archivos originales de src/
       sourcemap: esE2e,
+      // graphql se divide en dos archivos:
+      // - graphql-lenguaje (analizador y utilidades de lenguaje): lo usan de forma estática MSW (para
+      //   reconocer las operaciones) y Apollo, así que siempre se descarga al iniciar el mock.
+      // - graphql (esquema, validación y ejecución): solo lo usa el mock para responder, y lo carga
+      //   de forma diferida con la primera consulta GraphQL (mocks/handlers.js).
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: 'graphql-lenguaje',
+                test: /[\\/]node_modules[\\/]graphql[\\/](language|jsutils|error|polyfills)[\\/]/,
+                priority: 2,
+              },
+              { name: 'graphql', test: /[\\/]node_modules[\\/]graphql[\\/]/, priority: 1 },
+            ],
+          },
+        },
+      },
     },
   }
 })

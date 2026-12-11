@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { MemoryRouter } from 'react-router'
 import App from './App.jsx'
+import { generos } from './mocks/datos.js'
 import { API } from './mocks/handlers.js'
 import { server } from './test/servidor.js'
 
@@ -24,14 +25,14 @@ describe('App', () => {
     await usuario.click(screen.getByRole('link', { name: 'Géneros' }))
 
     expect(screen.getByRole('heading', { name: 'Géneros' })).toBeInTheDocument()
-    expect(await screen.findAllByRole('listitem')).toHaveLength(3)
+    expect(await screen.findAllByRole('listitem')).toHaveLength(generos.length)
   })
 
   it('lista los géneros que entrega la API', async () => {
     renderizarEn('/generos')
 
-    const generos = await screen.findAllByRole('listitem')
-    expect(generos.map((genero) => genero.textContent)).toEqual(['Fantasía', 'Novela', 'Poesía'])
+    const elementos = await screen.findAllByRole('listitem')
+    expect(elementos.map((elemento) => elemento.textContent)).toEqual(generos.map((genero) => genero.nombre))
   })
 
   it('avisa cuando la API responde con error', async () => {
